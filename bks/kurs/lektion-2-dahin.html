@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lektion 2 · Teil 2 · Stellen Sie die Leiter dahin! · Deutsch BKS</title>
+<meta name="theme-color" content="#0A2E4D">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;font-family:var(--f-body);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+header{background:var(--ink);color:#fff;padding:22px 24px 0}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:30px;letter-spacing:-.01em}
+header p{margin:4px 0 16px;color:var(--band-sub);font-size:16px}
+.flag{display:inline-flex;gap:0;vertical-align:middle;margin-right:10px;border-radius:3px;overflow:hidden}
+.flag i{display:block;width:8px;height:22px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.next{margin-top:26px;text-align:right}
+nav button{flex:0 0 auto;border:0;background:transparent;color:var(--band-sub);font:inherit;font-size:15px;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff22;font-size:12px;margin-right:6px}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+nav button[aria-selected="true"] b{background:var(--teal);color:#fff}
+main{padding:28px 24px 60px}
+section[hidden]{display:none!important}
+h2{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+.time{display:inline-block;background:var(--gold-l);color:var(--warn-fg);font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+.lead{font-size:20px;color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+h3{margin:0 0 10px;font-size:21px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn.coral{background:var(--coral)}
+.btn.small{font-size:14px;padding:6px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{font-size:30px;font-weight:700;line-height:1.3;text-align:center;padding:28px 16px;min-height:120px;display:grid;place-items:center}
+.pill{display:inline-block;background:var(--teal-l);color:var(--teal);border-radius:99px;padding:4px 12px;margin:3px;font-weight:600;font-size:16px}
+.v{color:var(--coral);font-weight:700}
+.w{color:var(--teal);font-weight:700}
+.bks{background:var(--gold-l);border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin:14px 0}
+.bks b:first-child{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn-fg);margin-bottom:4px}
+.note{background:var(--teal-l);border-radius:10px;padding:12px 16px}
+ol.agenda{margin:0;padding-left:22px}
+ol.agenda li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 8px 6px 14px}
+.timer span{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:62px}
+.timer button{font:inherit;font-size:14px;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;background:#ffffff22;color:#fff}
+.timer.done{background:var(--coral);animation:pulse .6s 3}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* verb demo */
+.demo{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center;justify-content:center;padding:18px 8px}
+.chip{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--chip2);font-size:24px;font-weight:600;transition:background .3s}
+.chip.verb{background:var(--coral);color:#fff}
+.chip.weil{background:var(--teal);color:#fff}
+.chip.main{background:var(--surface);border:1px dashed var(--line2);color:var(--soft)}
+.tabs-mini{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tabs-mini button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;cursor:pointer}
+.tabs-mini button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* true/false */
+.tf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.tf:last-child{border-bottom:0}
+.tf .s{font-size:21px;flex:1 1 380px}
+.tf .ans{flex-basis:100%;display:none;font-size:17px;border-radius:8px;padding:8px 12px}
+.tf.show .ans{display:block}
+.ans.ok{background:var(--green-l);color:var(--green)}
+.ans.bad{background:var(--coral-l);color:var(--bad)}
+
+/* puzzle */
+.pz{padding:16px 0;border-bottom:1px solid var(--line)}
+.pz:last-child{border-bottom:0}
+.pz .q{font-size:20px;margin-bottom:8px}
+.line{min-height:52px;border:2px dashed var(--line2);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:var(--bg)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.word{font:inherit;font-size:19px;font-weight:600;border:0;border-radius:8px;padding:6px 12px;background:var(--chip2);cursor:pointer}
+.line .word{background:var(--teal-l);color:var(--teal)}
+.fb{font-weight:600;margin-left:6px}
+.fb.ok{color:var(--green)} .fb.bad{color:var(--coral)}
+.line.ok{border-color:var(--green);background:var(--green-l)}
+.line.bad{border-color:var(--coral);background:var(--coral-l)}
+
+/* transform */
+.tr{padding:14px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .orig{font-size:19px;margin-bottom:6px}
+.tr .inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tr .stem{font-size:19px}
+.tr input{font:inherit;font-size:19px;flex:1 1 300px;padding:8px 12px;border:2px solid var(--line2);border-radius:10px}
+.tr input.ok{border-color:var(--green);background:var(--green-l)}
+.tr input.bad{border-color:var(--coral);background:var(--coral-l)}
+.sol{display:none;color:var(--soft);font-size:16px;margin-top:4px}
+.tr.reveal .sol{display:block}
+
+/* scores */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.team{text-align:center;border-radius:var(--r);padding:14px;color:#fff}
+.team.a{background:var(--teal)} .team.b{background:var(--coral)}
+.team input{font:inherit;font-weight:700;font-size:18px;background:transparent;border:0;color:#fff;text-align:center;width:100%}
+.team .sc{font-size:54px;font-weight:800;line-height:1.1}
+.team button{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:8px;width:44px;height:38px;cursor:pointer;background:#ffffff33;color:#fff;margin:0 4px}
+.counter{font-size:60px;font-weight:800;color:var(--teal);text-align:center;line-height:1}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.chain div{background:var(--teal-l);border-radius:8px;padding:8px 12px;font-size:17px}
+ul.q{margin:0;padding-left:22px}
+ul.q li{margin:6px 0;font-size:19px}
+.frame{font-size:19px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0}
+.frame u{text-decoration:none;border-bottom:2px dotted var(--soft);padding:0 26px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:20px}
+@media (max-width:640px){body{font-size:16px}.big{font-size:22px}h2{font-size:24px}.chip{font-size:18px}}
+
+.hint{color:var(--muted);font-size:14px}
+.pickbtn{font:600 15px var(--f-body);border:0;border-radius:99px;padding:8px 16px;background:var(--orange);color:var(--navy);cursor:pointer}
+.picker{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line2);border-radius:16px;box-shadow:0 12px 32px #0A2E4D33;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pk-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display)}
+.pk-x{border:0;background:var(--chip);color:var(--fg);width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer}
+.pk-name{font-family:var(--f-display);font-weight:600;font-size:30px;text-align:center;color:var(--accent);min-height:44px;overflow-wrap:anywhere}
+.pk-name.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.picker textarea{width:100%;font:15px/1.5 var(--f-body);border:2px solid var(--line2);border-radius:10px;padding:8px;background:var(--bg);color:var(--fg);margin:8px 0}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px}
+.hwlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.hw{display:flex;align-items:center;gap:8px;font:500 15px var(--f-body);text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px;cursor:pointer;min-height:40px;overflow-wrap:anywhere}
+.hw span{display:inline-grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--chip2);font-weight:700}
+.hw.s1{border-color:var(--ok);background:var(--ok-bg)}.hw.s1 span{background:var(--ok);color:#fff}
+.hw.s2{border-color:var(--orange);background:var(--warn-bg)}.hw.s2 span{background:var(--orange);color:var(--navy)}
+.hw.s3{border-color:var(--bad);background:var(--bad-bg)}.hw.s3 span{background:var(--bad);color:#fff}
+.gap{display:inline-block;min-width:54px;border-bottom:3px solid var(--orange);color:var(--orange);text-align:center}
+.sol-all{margin:8px 0 0;padding-left:22px;font-size:16px}.sol-all li{margin:4px 0}
+.vt td,.vt th{width:50%}
+.vt small{color:var(--muted);font-size:14px}
+.vb{font:700 19px var(--f-body);border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;padding:5px 12px;cursor:pointer;margin-bottom:4px}
+.vb.on{background:var(--accent);color:var(--accent-fg)}
+.cj{font-size:20px}.cj td{padding:6px 10px}.cj td:nth-child(odd){color:var(--muted);font-size:16px}
+.ad td:first-child{width:22%}
+.ad td{font-size:16px}
+.order{margin:0;padding-left:26px;columns:2;column-gap:20px;font-size:16px}
+.order li{cursor:pointer;padding:2px 0;break-inside:avoid}
+.order li.done{text-decoration:line-through;color:var(--muted)}
+.brtext{white-space:pre-wrap;font:14px/1.5 var(--f-body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:340px;overflow:auto;margin:0 0 10px}
+.cd{font-family:var(--f-display);font-weight:700;font-size:34px;color:var(--orange)}
+.mc-tag{background:var(--chip2)}
+.mc-tag.p{background:var(--accent);color:var(--accent-fg)}
+@media (max-width:640px){.order{columns:1}.pickbtn{font-size:14px;padding:7px 12px}}
+.picker[hidden]{display:none}
+.big{display:grid;place-items:center}
+.big>*{max-width:100%}
+.sel{padding:12px 0;border-bottom:1px solid var(--line);font-size:20px}
+.sel:last-child{border-bottom:0}
+.sel select{font:inherit;font-size:19px;padding:4px 8px;border-radius:8px}
+.sel .sol{display:none;color:var(--soft);font-size:16px}
+.sel.reveal .sol{display:block}
+.moveCard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;min-height:150px;justify-content:center;text-align:center}
+.mc-item{font-size:28px;font-weight:700;text-align:center}
+.mc-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.mc-tag{border-radius:10px;padding:8px 14px;font-size:24px;font-weight:700}
+.rv{display:inline-block;min-width:60px;border-radius:8px;padding:1px 8px;background:var(--chip2);color:transparent;cursor:pointer;user-select:none;position:relative;text-shadow:none}
+.rv::before{content:"?";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--accent);font-weight:700}
+.rv.on{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.rv.on::before{content:none}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.dir .ic{font-size:32px}.dir b{font-family:var(--f-display);font-size:24px;color:var(--accent)}.dir span{font-size:14px;color:var(--muted)}.dir i{font-size:14px;color:var(--warn-fg)}
+.opts5{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px}
+.opts5 button{font:700 19px var(--f-body);border:2px solid var(--line2);background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 6px;cursor:pointer}
+.opts5 button.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opts5 button.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.abx{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.abx summary{font-family:var(--f-display);font-weight:500;font-size:18px;color:var(--fg)}
+.abitems{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.abi{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:17px}
+.abi .q{min-width:120px;color:var(--muted);font-weight:600}
+.abi .rv{flex:1 1 260px}
+.tf .ans{display:none}.tf.show .ans{display:block}
+
+.teacher-only{display:none!important}
+</style>
+<link rel="stylesheet" href="kurs.css">
+</head>
+<body>
+<header class="k">
+  <div class="wrap">
+    <div class="top"><a class="wordmark" href="../"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M5.5 11V5.5a4.5 4.5 0 0 1 9 0V7" fill="none" stroke="#A9D3F0" stroke-width="2.3" stroke-linecap="round"/><rect x="1" y="10.5" width="18" height="13" rx="3" fill="#0B76C5"/><circle cx="7" cy="16.8" r="1.7" fill="#fff"/><circle cx="13" cy="16.8" r="1.7" fill="#fff"/><circle cx="7" cy="17" r=".75" fill="#0A2E4D"/><circle cx="13" cy="17" r=".75" fill="#0A2E4D"/></svg>Expert Tongue</a><a class="backlink" href="./">&larr; Moj kurs · Mein Kurs</a></div>
+    <span class="eyebrow">Wiederholung von Lektion 2 · Teil 2</span>
+    <h1>Stellen Sie die Leiter dahin!</h1>
+    <p>Deutsch A2 · Kursbuch S. 26–27 · Arbeitsbuch S. 25–30</p>
+    <nav id="nav" role="tablist"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 2 -->
+<section data-tab="da – dahin" data-time="10 Min.">
+  <h2>da oder dahin? 📍➡️</h2>
+  <span class="time">⏱ 10 Minuten · KB S. 26, C1</span>
+  <div class="grid2">
+    <div class="card">
+      <table class="vt">
+        <tr><th>Wo? <span class="w">Position</span></th><th>Wohin? <span class="v">Bewegung</span></th></tr>
+        <tr><td><b>hier</b></td><td><b>hierhin</b></td></tr>
+        <tr><td><b>da</b></td><td><b>dahin</b></td></tr>
+        <tr><td><b>dort</b></td><td><b>dorthin</b></td></tr>
+      </table>
+      <div class="frame" style="margin-top:12px">Stellen Sie die Leiter <b class="v">dahin</b>. → <b class="w">Da</b> steht sie genau richtig.</div>
+      <div class="bks" style="margin-bottom:0"><b>Na našem jeziku</b><i>tu / tamo</i> (gdje?) → <b>da / dort</b> · <i>tamo</i> (kamo?) → <b>dahin / dorthin</b>.<br>Isto pravilo kao <i>gdje? – kamo?</i></div>
+    </div>
+    <div class="card">
+      <h3>Partnergespräch (KB C1b)</h3>
+      <div class="big" id="dlgQ" style="min-height:70px;padding:10px;font-size:24px">Klick auf „Neue Karte“</div>
+      <div class="ans ok" id="dlgA" style="display:none;font-size:18px"></div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="dlgNew">Neue Karte</button><button class="btn ghost" id="dlgShow">Beispiel</button></div>
+      <p class="hint">Sprich den Dialog laut – allein oder mit einem Partner.</p>
+    </div>
+  </div>
+  <p class="lead">Schnell-Quiz: Wähle das richtige Wort.</p>
+  <div class="card" id="daList"></div>
+  <div class="row"><button class="btn" id="daCheck">Prüfen</button><button class="btn ghost" id="daShow">Lösungen zeigen</button><span id="daScore" class="fb"></span></div>
+</section>
+
+<!-- 3 -->
+<section data-tab="rein, raus …" data-time="15 Min." hidden>
+  <h2>rein, raus, rauf, runter, rüber 🏃</h2>
+  <span class="time">⏱ 15 Minuten · KB S. 26, C2–C3</span>
+  <div class="dirs">
+    <div class="dir"><div class="ic">➡️📦</div><b>rein</b><span>ins Haus, in den Müll</span><i>unutra</i></div>
+    <div class="dir"><div class="ic">📦➡️</div><b>raus</b><span>aus dem Haus</span><i>van</i></div>
+    <div class="dir"><div class="ic">⬆️</div><b>rauf</b><span>nach oben, auf die Leiter</span><i>gore</i></div>
+    <div class="dir"><div class="ic">⬇️</div><b>runter</b><span>nach unten</span><i>dolje</i></div>
+    <div class="dir"><div class="ic">↔️</div><b>rüber</b><span>auf die andere Seite</span><i>preko</i></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Die Wörter sind trennbar!</h3>
+      <div class="frame">runter|fallen → Fallen Sie nicht <b class="v">runter</b>!</div>
+      <div class="frame">raus|bringen → Bring bitte den Müll <b class="v">raus</b>!</div>
+      <div class="frame">rüber|geben → Kannst du mir den Stift <b class="v">rübergeben</b>?</div>
+      <h3 style="margin-top:14px">KB C2 · Frau Sicinski sagt:</h3>
+      <p>a Steigen Sie doch bitte <span class="rv" tabindex="0">rauf</span>. · b Fallen Sie nicht <span class="rv" tabindex="0">runter</span>. · c Die Glühbirne kommt da <span class="rv" tabindex="0">rein</span> – in den Müll.</p>
+      <h3>KB C3a · Bilder A–D</h3>
+      <p>A <span class="rv" tabindex="0">den Müll rausbringen</span> · B <span class="rv" tabindex="0">den Stift rübergeben</span> · C reinkommen · D <span class="rv" tabindex="0">rauskommen</span></p>
+      <p class="hint">Klick auf ein Feld = Lösung.</p>
+    </div>
+    <div class="card">
+      <h3>Welches Wort passt?</h3>
+      <div class="big" id="dirQ" style="min-height:100px;font-size:23px">Klick auf „Neuer Satz“</div>
+      <div class="opts5" id="dirOpts"></div>
+      <div class="fb" id="dirFb" style="text-align:center"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="dirNew">Neuer Satz</button></div>
+    </div>
+  </div>
+  <div class="note">🎭 <b>KB C3b in Breakout-Räumen (6 Min.):</b> Zu zweit ein kurzes Gespräch zu Bild A, B, C oder D schreiben. Dann im Kurs vorspielen.<br><i>„Kannst du bitte den Müll rausbringen?“ – „Jetzt? Ich mache Hausaufgaben!“ – „Ja, jetzt. Morgen kommt die Müllabfuhr.“</i></div>
+</section>
+
+<!-- 4 -->
+<section data-tab="Mietshaus" data-time="15 Min." hidden>
+  <h2>Mitteilungen im Mietshaus 🏢</h2>
+  <span class="time">⏱ 15 Minuten · KB S. 27, D1–D2</span>
+  <div class="grid2">
+    <div class="card">
+      <h3>D1a · Welche Mitteilung ist das?</h3>
+      <div id="noteList"></div>
+      <p class="hint">Lest die Texte im Buch (2 Min.). Dann: Klick = Lösung.</p>
+    </div>
+    <div class="card">
+      <h3>D1b · Richtig oder falsch?</h3>
+      <div id="tfList"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>D2 · Welche Regeln gibt es in eurem Haus? 🗣️</h3>
+    <div class="grid2" style="margin-top:6px">
+      <div>
+        <div class="frame">Man <b>darf</b> keine Schuhe vor die Wohnungstür <b class="v">stellen</b>.</div>
+        <div class="frame">Man <b>muss</b> den Müll am Donnerstag <b class="v">rausstellen</b>.</div>
+        <div class="frame">Fahrräder <b>darf</b> man nicht in den Flur <b class="v">stellen</b>.</div>
+        <div class="frame">In Bosnien / Kroatien / Serbien ist das anders: …</div>
+      </div>
+      <div>
+        <div class="big" id="ruleQ" style="min-height:90px;font-size:22px">Klick auf „Thema“</div>
+        <div class="row" style="justify-content:center"><button class="btn" id="ruleNew">Thema</button><div class="timer" data-sec="60"></div></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:12px">✍️ <b>Schon fertig?</b> Schreibt eine Mitteilung für euer Haus oder für unseren Kurs (z. B. „Liebe Kursteilnehmer, bitte …“).</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section data-tab="AB-Lösungen" data-time="" hidden>
+  <h2>Arbeitsbuch S. 25–30: Lösungen 🔑</h2>
+  <p class="lead">Vergleiche deine Antworten. Klick auf <b>?</b> zeigt die Lösung.</p>
+  <div class="row" style="margin-bottom:12px"><button class="btn small" id="abAll">Alle zeigen</button><button class="btn small ghost" id="abNone">Alle verstecken</button></div>
+  <div id="abList"></div>
+</section>
+
+<!-- 6 -->
+<section data-tab="Hausaufgabe" data-time="" hidden>
+  <h2>Hausaufgabe 📝</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Arbeitsbuch</h3>
+      <p>☐ Alle Übungen auf S. 25–30, die wir im Kurs nicht gemacht haben.</p>
+      <p>☐ <b>AB S. 30, Übung 26:</b> Schreib eine Mitteilung an deine Nachbarn (Hausfest).</p>
+      <div class="frame">An alle Nachbarn im Haus! Es ist bald wieder Sommer und wir machen …</div>
+    </div>
+    <div class="card">
+      <h3>Checkliste ✅</h3>
+      <p>☐ Wo? → <b>da, dort, hier</b> · Wohin? → <b>dahin, dorthin, hierhin</b></p>
+      <p>☐ <b>rein, raus, rauf, runter, rüber</b> stehen am Ende: Bring den Müll <b>raus</b>!</p>
+      <p>☐ Mitteilung: Anrede, Problem, Bitte, Gruß</p>
+      <p style="margin-bottom:0;font-size:22px;font-weight:700;color:var(--teal)">Danke! Bis nächste Woche! 👋</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Expert Tongue · Deutsch A2 · Lektion 2 · Teil 2 · <a href="./">Moj kurs · Mein Kurs</a> · <a href="../">Deutsch za govornike BKS</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=arr=>{let p=[];return()=>{if(!p.length)p=shuffle(arr);return p.pop()}};
+
+/* tabs */
+const secs=$$('section[data-tab]'), nav=$('#nav');
+secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>'+s.dataset.tab;
+  b.onclick=()=>show(i);nav.appendChild(b);
+  if(i<secs.length-1){const n=document.createElement('div');n.className='next';n.innerHTML='<button class="btn">Weiter: '+secs[i+1].dataset.tab+' →</button>';n.firstChild.onclick=()=>show(i+1);s.appendChild(n)}});
+function show(i){secs.forEach((s,j)=>s.hidden=j!==i);[...nav.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));window.scrollTo(0,0)}
+show(0);
+
+/* timers */
+$$('.timer').forEach(el=>{
+  const total=+el.dataset.sec;let left=total,id=null;
+  el.innerHTML='<span></span><button>Start</button><button>↺</button>';
+  const [disp,go,rs]=el.children;
+  const draw=()=>{disp.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  const stop=()=>{clearInterval(id);id=null;go.textContent='Start'};
+  go.onclick=()=>{if(id){stop();return}if(left<=0)left=total;el.classList.remove('done');go.textContent='Pause';
+    id=setInterval(()=>{left--;draw();if(left<=0){stop();el.classList.add('done')}},1000)};
+  rs.onclick=()=>{stop();left=total;el.classList.remove('done');draw()};
+  el.reset=rs.onclick;draw();
+});
+
+/* click-to-reveal */
+function bindReveal(root){(root||document).querySelectorAll('.rv').forEach(r=>{r.onclick=()=>r.classList.toggle('on');r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.classList.toggle('on')}}})}
+bindReveal();
+
+/* select quiz helper */
+function selQuiz(list,box,chk,showBtn,score){
+  $(box).innerHTML=list.map((s,i)=>`<div class="sel"><b>${i+1}.</b> ${s[0]} <select aria-label="Satz ${i+1}"><option value="">…</option>${shuffle(s[2]).map(o=>`<option>${o}</option>`).join('')}</select> ${s[1]}<div class="sol">✔ ${s[3]} – ${s[4]}</div></div>`).join('');
+  $$(box+' select').forEach(x=>x.onchange=()=>x.className='');
+  $(chk).onclick=()=>{let n=0;$$(box+' select').forEach((x,i)=>{if(!x.value){x.className='';return}const ok=x.value===list[i][3];x.className=ok?'ok':'bad';if(ok)n++});
+    $(score).textContent=n+' / '+list.length+' richtig';$(score).className='fb '+(n===list.length?'ok':'')};
+  $(showBtn).onclick=()=>$$(box+' .sel').forEach(d=>d.classList.toggle('reveal'));
+}
+
+/* da – dahin dialog cards */
+const dlg=[
+ ["die Pflanze","stellen","an · das Fenster","ans Fenster","sie","steht"],
+ ["die Einkäufe","stellen","vor · der Kühlschrank","vor den Kühlschrank","sie","stehen"],
+ ["den Papierkorb","stellen","neben · der Schreibtisch","neben den Schreibtisch","er","steht"],
+ ["die Lampe","stellen","in · die Ecke","in die Ecke","sie","steht"],
+ ["den Fernseher","stellen","auf · die Kommode","auf die Kommode","er","steht"],
+ ["das Bild","hängen","über · das Sofa","über das Sofa","es","hängt"],
+ ["das Fahrrad","stellen","in · der Keller","in den Keller","es","steht"],
+ ["den Teppich","legen","unter · der Tisch","unter den Tisch","er","liegt"],
+ ["die Jacke","hängen","an · die Garderobe","an die Garderobe","sie","hängt"],
+ ["die Bücher","stellen","in · das Regal","ins Regal","sie","stehen"]
+];
+const nextD=pool(dlg);let curD=null;
+const N0=s=>s.replace(/^den /,'der ');
+$('#dlgNew').onclick=()=>{curD=nextD();$('#dlgQ').innerHTML=`<span>${N0(curD[0])} <span class="v">→</span> ${curD[2]}</span>`;$('#dlgA').style.display='none'};
+$('#dlgShow').onclick=()=>{if(!curD)return;const [o,v,,acc,p,wo]=curD;
+  $('#dlgA').innerHTML=`◆ Wohin soll ich ${o} ${v}?<br>○ <b>Dorthin</b>, bitte.<br>◆ ${acc[0].toUpperCase()+acc.slice(1)}?<br>○ Ja, genau. <b>Dort</b> ${wo} ${p} gut.`;$('#dlgA').style.display='block'};
+
+selQuiz([
+ ["Wo ist mein Handy? –","auf dem Tisch.",["Da","Dahin"],"Da","Wo? → da"],
+ ["Wohin soll ich die Tasche stellen? –",", neben die Tür.",["Dahin","Da"],"Dahin","Wohin? → dahin"],
+ ["Wo wohnst du? –","drüben, im roten Haus.",["Dort","Dorthin"],"Dort","Wo? → dort"],
+ ["Wohin gehst du? –",", in den Supermarkt.",["Dorthin","Dort"],"Dorthin","Wohin? → dorthin"],
+ ["Leg das Buch bitte",", auf den Stuhl.",["hierhin","hier"],"hierhin","legen = Bewegung → hierhin"],
+ ["","ist es schön warm.",["Hier","Hierhin"],"Hier","Wo? → hier"],
+ ["Gibt es einen Parkplatz? – Ja,","vor dem Haus.",["dort","dorthin"],"dort","Wo? → dort"],
+ ["Häng die Jacke bitte","!",["dahin","da"],"dahin","hängen (Bewegung) → dahin"]
+],'#daList','#daCheck','#daShow','#daScore');
+
+/* rein/raus quiz */
+const D5=["rein","raus","rauf","runter","rüber"];
+const dirs=[
+ ["Es ist kalt draußen! Komm doch ___!","rein"],["Das Wetter ist super. Lass uns ___gehen!","raus"],
+ ["Der Aufzug ist kaputt. Wir müssen in den 5. Stock ___laufen.","rauf"],["Vorsicht, die Treppe! Fall nicht ___!","runter"],
+ ["Kannst du mir bitte das Salz ___geben?","rüber"],["Der Mülleimer ist voll. Bring ihn bitte ___!","raus"],
+ ["Die Katze sitzt auf dem Baum. Sie kommt nicht mehr ___.","runter"],["Die Nachbarn feiern oben. Sie rufen: „Kommt doch ___!“","rauf"],
+ ["Die Ampel ist grün. Wir können ___gehen.","rüber"],["Es regnet! Wir bringen die Stühle ___.","rein"]
+];
+const nextDir=pool(dirs);let curDir=null,dirLock=false;
+$('#dirOpts').innerHTML=D5.map(d=>`<button data-d="${d}">${d}</button>`).join('');
+$('#dirNew').onclick=()=>{curDir=nextDir();dirLock=false;$('#dirQ').innerHTML='<span>'+curDir[0].replace('___','<span class="gap">…</span>')+'</span>';$('#dirFb').textContent='';$$('#dirOpts button').forEach(b=>b.className='')};
+$$('#dirOpts button').forEach(b=>b.onclick=()=>{if(!curDir||dirLock)return;dirLock=true;const ok=b.dataset.d===curDir[1];b.className=ok?'ok':'bad';
+  $$('#dirOpts button').forEach(x=>{if(x.dataset.d===curDir[1])x.className='ok'});
+  $('#dirQ').innerHTML='<span>'+curDir[0].replace('___','<b class="v">'+curDir[1]+'</b>')+'</span>';
+  $('#dirFb').className='fb '+(ok?'ok':'bad');$('#dirFb').textContent=ok?'✔ Richtig!':'✘ Richtig ist: '+curDir[1]});
+
+/* D1a / D1b */
+const notes=[["1","Hausmeister: Bitte den Müll richtig trennen"],["2","Hausverwaltung: Keine Autos im Hof parken"],["3","Ein Mieter kündigt die Wohnung"],["4","Nachbarn laden zur Einzugsparty ein"],["5","Die Miete wird höher (Modernisierung)"],["6","Termin: Die Heizungen werden abgelesen"]];
+$('#noteList').innerHTML=notes.map(n=>`<p style="margin:6px 0"><b>${n[0]}</b> · <span class="rv" tabindex="0">${n[1]}</span></p>`).join('');
+const tf=[
+ ["Die Mieter sollen den Müll besser trennen.",true,"„Bitte trennen Sie den Müll sorgfältig.“"],
+ ["Autos darf man nur vor dem Haus oder in der Garage parken.",true,"Im Hof und in der Einfahrt ist Parken verboten."],
+ ["Herr Guacho zieht am 1.9. in die Friesenstraße 28.",false,"Er kündigt: Er zieht zum 31.8. <b>aus</b>."],
+ ["Alle Hausbewohner dürfen zur Party kommen.",true,"„Kommen Sie doch rauf und feiern Sie mit!“"],
+ ["Frau Nosikova muss ab September mehr Miete bezahlen.",true,"Ab dem 1.9. kostet die Kaltmiete 458 Euro."],
+ ["Die Mieter müssen für die Heizungsablesung selbst zu Hause sein.",false,"Man kann den Schlüssel den Nachbarn geben."]
+];
+$('#tfList').innerHTML=tf.map((t,i)=>`<div class="tf"><div class="s" style="font-size:18px"><b>${i+1}.</b> ${t[0]}</div><button class="btn small ghost">Lösung</button><div class="ans ${t[1]?'ok':'bad'}">${t[1]?'✔ Richtig.':'✘ Falsch.'} ${t[2]}</div></div>`).join('');
+$$('#tfList .tf').forEach(r=>r.querySelector('button').onclick=()=>r.classList.toggle('show'));
+const rules=["Mülltrennung: Was kommt in welche Tonne?","Ruhezeiten: Wann muss es leise sein?","Kehrwoche / Putzplan im Treppenhaus","Fahrräder und Kinderwagen: Wohin?","Schuhe vor der Wohnungstür?","Grillen auf dem Balkon?","Parken: Wo darf man das Auto abstellen?","Wäsche: Wo darf man sie aufhängen?","Haustiere: erlaubt oder verboten?","Partys: Was muss man machen?"];
+const nextR=pool(rules);$('#ruleNew').onclick=()=>{$('#ruleQ').innerHTML='<span>'+nextR()+'</span>'};
+
+/* AB answers */
+const AB=[
+ ["S. 25 · Übung 7 · Wohin? / Wo?",[["A2 Ich lege das Buch …","neben die Lampe"],["A3","neben das Bett"],["A4","in den Schrank"],["A5","unter die Zeitungen"],["B2 Das Buch liegt …","neben der Lampe"],["B3","neben dem Bett"],["B4","im Schrank"],["B5","unter den Zeitungen"]]],
+ ["S. 25 · Übung 8 · Tabelle",[["das Bett","neben das Bett → neben dem Bett"],["die Lampe","neben die Lampe → neben der Lampe"],["die Zeitungen","unter die Zeitungen → unter den Zeitungen"]]],
+ ["S. 25 · Übung 9 · Verben",[["b Geld","gelegt · liegt"],["c Tasche","gehängt · hängt"],["d Handy","gesteckt · steckt"]]],
+ ["S. 25 · Übung 10 · Wo ist mein Handy?",[["b","ins Regal · Nein, im Regal"],["c","unter dem Bett · Unter dem Bett"],["d","neben dem Sofa · Nein, neben dem Sofa"],["e","in die Tasche · Nein, in der Tasche"],["f","vor dem Fernseher · Nein, vor dem Fernseher"],["g","in den Papierkorb · Im Papierkorb?"]]],
+ ["S. 26 · Übung 11 · Schreiben (Beispiele)",[["b","Das Foto stellen wir auf das Regal und das Bild hängen wir an die Wand."],["c","Die Kleider hängen wir in den Schrank und den Tisch stellen wir in die Mitte."],["d","Den Fernseher stellen wir auf das Regal und die CDs legen wir auf den Tisch."],["e","Die Stühle stellen wir an den Tisch und das Bett stellen wir neben die Tür."]]],
+ ["S. 26 · Übung 12 · Kleine Wohnung ganz groß",[["b Ein Regal …","hat Platz für viele Sachen."],["c Man soll einen Tisch …","zwischen das Sofa und das Regal stellen."],["d Mit …","Teppichen und Bildern kann man die Wohnung schön machen."]]],
+ ["S. 26 · Übung 13 · Hörtext",[["b–d","Lösung nur mit dem Audio (Track 1/10) – bitte im Lehrerhandbuch prüfen."]]],
+ ["S. 27 · Übung 14 · dort / dorthin …",[["b","Dorthin."],["c","Da"],["d","hierhin"],["e","dorthin"],["f","hier"]]],
+ ["S. 27 · Übung 15 · da / dahin + Endungen",[["b","da drüben · Auf dem Sofatisch"],["c","Häng sie dahin · Über den Stuhl? · Genau. Da hängt sie doch gut"],["d","Dahin – in die gelbe Tonne"]]],
+ ["S. 27 · Übung 16 · Wohin geht Marita?",[["b","Marita geht ins Haus. Sie geht rein."],["c","Marita geht in den dritten Stock. Sie geht rauf."],["d","Marita geht in den Hof. Sie geht runter."],["e","Marita geht über die Straße. Sie geht rüber."]]],
+ ["S. 28 · Übung 17 · Verbinden",[["1","rein – a in den Supermarkt"],["2","raus – d aus dem Geschäft"],["3","runter – e von der Brücke"],["4","rauf – c in den 10. Stock"],["5","rüber – b über die Straße"]],"Bitte kurz mit den Bildern im Buch vergleichen."],
+ ["S. 28 · Übung 18 · darf / muss",[["b","Hier darf man nicht reingehen."],["c","Hier dürfen Sie leider nicht rüberfahren."],["d","Am Donnerstag musst du den Müll rausstellen."],["e","Wir müssen alles reinbringen."],["f","Nein, du darfst noch nicht reinkommen."]]],
+ ["S. 28 · Übung 19 · ü (Audio)",[["Sprechen","Im Kurs gemeinsam laut lesen: viel Müll, vor die Tür stellen, natürlich, rüberbringen."]]],
+ ["S. 29 · Übung 20 · Ausdrücke",[["b","das Auto abstellen"],["c","den Mietvertrag kündigen"],["d","auf Verständnis hoffen"],["e","die Heizkosten erhöhen"],["f","Widerspruch einlegen"],["g","die Mülltonnen leeren"]]],
+ ["S. 29 · Übung 21 · Komposita",[["b","die Hofeinfahrt"],["c","die Mülltonne"],["d","der Parkplatz"],["e","der Hausbewohner"],["f","die Heizkosten (Pl.)"]],"Der Artikel kommt vom letzten Wort!"],
+ ["S. 29 · Übung 22 · Was passt nicht?",[["b","das Sofa → 3 der Müll"],["c","die Hofeinfahrt → 4 die Geräte"],["d","die Küche → 5 die Möbel"],["e","der Abfall → 1 das Haus"]]],
+ ["S. 29 · Übung 23 · Wortakzent",[["Regel","Betont ist das erste Wort: WOHnungsschlüssel, MÜLLtonne, HEIZkosten, HEIzungsablesung, HOFeinfahrt, MIETvertrag"]]],
+ ["S. 30 · Übung 24 · Mitteilung",[["1","es gibt ein Problem"],["2","Seien Sie bitte so nett (und schließen Sie …)"],["3","Vielen Dank für Ihre Mithilfe."],["4","Mit freundlichen Grüßen"]]],
+ ["S. 30 · Übung 25 · Reihenfolge",[["2","Hilfe! Ich suche meine Katze."],["3","Sie ist weiß und grau-braun …"],["4","Der Finder bekommt 10 Euro!"],["5","Alice Barbieri"]]],
+ ["S. 30 · Übung 26 · Hausfest (Beispiel)",[["Text","An alle Nachbarn im Haus! Es ist bald wieder Sommer und wir machen auch dieses Jahr ein Hausfest. Wer hilft mit? Wer kauft Getränke? Wer bringt etwas zu essen mit? Wir informieren den Hausmeister. Hoffentlich kommen viele und machen mit! Viele Grüße …"]]]
+];
+$('#abList').innerHTML=AB.map(([t,items,note])=>`<details class="abx"><summary>${t}</summary><div class="abitems">${items.map(([q,a])=>`<div class="abi"><span class="q">${q}</span><span class="rv" tabindex="0">${a}</span></div>`).join('')}${note?`<p class="hint">${note}</p>`:''}</div></details>`).join('');
+bindReveal($('#abList'));
+$('#abAll').onclick=()=>{$$('#abList details').forEach(d=>d.open=true);$$('#abList .rv').forEach(r=>r.classList.add('on'))};
+$('#abNone').onclick=()=>$$('#abList .rv').forEach(r=>r.classList.remove('on'));
+}
+
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js').catch(()=>{})}</script>
+</body>
+</html>
