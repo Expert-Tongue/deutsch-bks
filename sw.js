@@ -1,6 +1,6 @@
 // Deutsch · Expert Tongue: offline support.
 // When you change any page, raise the version number so phones fetch the new files.
-const VERSION = 'deutsch-bks-v33';
+const VERSION = 'deutsch-bks-v34';
 importScripts('languages.js');
 
 // The shell every learner needs. Each language's own pages are added when that language is opened.
@@ -13,7 +13,7 @@ const CORE = [
 ];
 const CODES = self.LANGS.map(x => x.code);
 // Extra pages that belong to one language only (BKS: Debs's class)
-const EXTRA = { bks: ['bks/kurs/', 'bks/kurs/index.html', 'bks/kurs/kurs.css', 'bks/kurs/lektion-1-weil.html', 'bks/kurs/lektion-1-wo-wohin.html', 'bks/kurs/lektion-1-bildkarten.html', 'bks/kurs/lektion-2-legen.html', 'bks/kurs/lektion-2-dahin.html'] };
+const EXTRA = { bks: ['bks/kurs/', 'bks/kurs/index.html', 'bks/kurs/kurs.css', 'bks/kurs/lektion-1-weil.html', 'bks/kurs/lektion-1-wo-wohin.html', 'bks/kurs/lektion-1-bildkarten.html', 'bks/kurs/lektion-2-legen.html', 'bks/kurs/lektion-2-dahin.html', 'bks/kurs/lektion-3-alltag.html', 'bks/kurs/lektion-3-zusammen.html'] };
 const langFiles = l => [
   `${l}/`, `${l}/index.html`, `${l}/manifest.webmanifest`,
   `${l}/a1/`, `${l}/a1/index.html`, `${l}/a1/data.js`,
