@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lektion 3 · Alltag oder offiziell? · Deutsch BKS</title>
+<meta name="theme-color" content="#0A2E4D">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;font-family:var(--f-body);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+header{background:var(--ink);color:#fff;padding:22px 24px 0}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:30px;letter-spacing:-.01em}
+header p{margin:4px 0 16px;color:var(--band-sub);font-size:16px}
+.flag{display:inline-flex;gap:0;vertical-align:middle;margin-right:10px;border-radius:3px;overflow:hidden}
+.flag i{display:block;width:8px;height:22px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.next{margin-top:26px;text-align:right}
+nav button{flex:0 0 auto;border:0;background:transparent;color:var(--band-sub);font:inherit;font-size:15px;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff22;font-size:12px;margin-right:6px}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+nav button[aria-selected="true"] b{background:var(--teal);color:#fff}
+main{padding:28px 24px 60px}
+section[hidden]{display:none!important}
+h2{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+.time{display:inline-block;background:var(--gold-l);color:var(--warn-fg);font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+.lead{font-size:20px;color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+h3{margin:0 0 10px;font-size:21px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn.coral{background:var(--coral)}
+.btn.small{font-size:14px;padding:6px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{font-size:30px;font-weight:700;line-height:1.3;text-align:center;padding:28px 16px;min-height:120px;display:grid;place-items:center}
+.pill{display:inline-block;background:var(--teal-l);color:var(--teal);border-radius:99px;padding:4px 12px;margin:3px;font-weight:600;font-size:16px}
+.v{color:var(--coral);font-weight:700}
+.w{color:var(--teal);font-weight:700}
+.bks{background:var(--gold-l);border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin:14px 0}
+.bks b:first-child{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn-fg);margin-bottom:4px}
+.note{background:var(--teal-l);border-radius:10px;padding:12px 16px}
+ol.agenda{margin:0;padding-left:22px}
+ol.agenda li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+
+/* timer */
+.timer{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 8px 6px 14px}
+.timer span{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:62px}
+.timer button{font:inherit;font-size:14px;border:0;border-radius:8px;padding:6px 10px;cursor:pointer;background:#ffffff22;color:#fff}
+.timer.done{background:var(--coral);animation:pulse .6s 3}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* verb demo */
+.demo{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center;justify-content:center;padding:18px 8px}
+.chip{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--chip2);font-size:24px;font-weight:600;transition:background .3s}
+.chip.verb{background:var(--coral);color:#fff}
+.chip.weil{background:var(--teal);color:#fff}
+.chip.main{background:var(--surface);border:1px dashed var(--line2);color:var(--soft)}
+.tabs-mini{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tabs-mini button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;cursor:pointer}
+.tabs-mini button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* true/false */
+.tf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.tf:last-child{border-bottom:0}
+.tf .s{font-size:21px;flex:1 1 380px}
+.tf .ans{flex-basis:100%;display:none;font-size:17px;border-radius:8px;padding:8px 12px}
+.tf.show .ans{display:block}
+.ans.ok{background:var(--green-l);color:var(--green)}
+.ans.bad{background:var(--coral-l);color:var(--bad)}
+
+/* puzzle */
+.pz{padding:16px 0;border-bottom:1px solid var(--line)}
+.pz:last-child{border-bottom:0}
+.pz .q{font-size:20px;margin-bottom:8px}
+.line{min-height:52px;border:2px dashed var(--line2);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:var(--bg)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.word{font:inherit;font-size:19px;font-weight:600;border:0;border-radius:8px;padding:6px 12px;background:var(--chip2);cursor:pointer}
+.line .word{background:var(--teal-l);color:var(--teal)}
+.fb{font-weight:600;margin-left:6px}
+.fb.ok{color:var(--green)} .fb.bad{color:var(--coral)}
+.line.ok{border-color:var(--green);background:var(--green-l)}
+.line.bad{border-color:var(--coral);background:var(--coral-l)}
+
+/* transform */
+.tr{padding:14px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .orig{font-size:19px;margin-bottom:6px}
+.tr .inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tr .stem{font-size:19px}
+.tr input{font:inherit;font-size:19px;flex:1 1 300px;padding:8px 12px;border:2px solid var(--line2);border-radius:10px}
+.tr input.ok{border-color:var(--green);background:var(--green-l)}
+.tr input.bad{border-color:var(--coral);background:var(--coral-l)}
+.sol{display:none;color:var(--soft);font-size:16px;margin-top:4px}
+.tr.reveal .sol{display:block}
+
+/* scores */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.team{text-align:center;border-radius:var(--r);padding:14px;color:#fff}
+.team.a{background:var(--teal)} .team.b{background:var(--coral)}
+.team input{font:inherit;font-weight:700;font-size:18px;background:transparent;border:0;color:#fff;text-align:center;width:100%}
+.team .sc{font-size:54px;font-weight:800;line-height:1.1}
+.team button{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:8px;width:44px;height:38px;cursor:pointer;background:#ffffff33;color:#fff;margin:0 4px}
+.counter{font-size:60px;font-weight:800;color:var(--teal);text-align:center;line-height:1}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.chain div{background:var(--teal-l);border-radius:8px;padding:8px 12px;font-size:17px}
+ul.q{margin:0;padding-left:22px}
+ul.q li{margin:6px 0;font-size:19px}
+.frame{font-size:19px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0}
+.frame u{text-decoration:none;border-bottom:2px dotted var(--soft);padding:0 26px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:20px}
+@media (max-width:640px){body{font-size:16px}.big{font-size:22px}h2{font-size:24px}.chip{font-size:18px}}
+
+/* Mein Kurs · lesson pages in the Expert Tongue look (navy, blue, light blue, orange · Poppins + Inter) */
+:root{
+  --navy:#0A2E4D; --blue:#0B76C5; --sky:#A9D3F0; --orange:#F2A33A;
+  --bg:#F4F8FB; --surface:#FFFFFF; --fg:#0A2E4D; --muted:#52657A; --line:#D6E4EF; --line2:#B9CDDF; --chip:#EAF4FB; --chip2:#EEF3F8;
+  --accent:#0B76C5; --accent-fg:#FFFFFF; --warn-bg:#FDF1DF; --warn-fg:#7A4A05; --hi:#B45309;
+  --der:#0B76C5; --die:#C2410C; --das:#15803D;
+  --ok:#15803D; --ok-bg:#E3F4E8; --bad:#B42318; --bad-bg:#FBE7E5;
+  --band:#0A2E4D; --band-fg:#FFFFFF; --band-sub:#A9D3F0;
+  --f-display:"Poppins","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  /* names used inside the lesson pages */
+  --ink:var(--fg); --soft:var(--muted); --card:var(--surface); --teal:var(--accent); --teal-l:var(--chip);
+  --coral:var(--hi); --coral-l:var(--warn-bg); --gold:var(--orange); --gold-l:var(--warn-bg); --green:var(--ok); --green-l:var(--ok-bg);
+  --r:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#06192B; --surface:#0C2740; --fg:#E4EEF7; --muted:#9FB4C8; --line:#1C3D5C; --line2:#2A5276; --chip:#123352; --chip2:#163A5C;
+  --accent:#4FA8EC; --accent-fg:#06192B; --warn-bg:#3A2A10; --warn-fg:#F7CD8A; --hi:#F7B96A;
+  --der:#62B2F0; --die:#F59565; --das:#5CCB86;
+  --ok:#5CCB86; --ok-bg:#12341F; --bad:#F28B82; --bad-bg:#3B1714; --band:#04121F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#06192B; --surface:#0C2740; --fg:#E4EEF7; --muted:#9FB4C8; --line:#1C3D5C; --line2:#2A5276; --chip:#123352; --chip2:#163A5C;
+  --accent:#4FA8EC; --accent-fg:#06192B; --warn-bg:#3A2A10; --warn-fg:#F7CD8A; --hi:#F7B96A;
+  --der:#62B2F0; --die:#F59565; --das:#5CCB86;
+  --ok:#5CCB86; --ok-bg:#12341F; --bad:#F28B82; --bad-bg:#3B1714; --band:#04121F; color-scheme:dark}
+
+html{background:var(--band)}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+
+/* brand band */
+header.k{background:var(--band);color:var(--band-fg);padding:env(safe-area-inset-top,0px) 0 0}
+header.k .wrap{padding-block:18px 0}
+header.k .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.k .wordmark{font-family:var(--f-display);font-weight:300;font-size:17px;display:flex;align-items:center;gap:7px;color:var(--band-fg);text-decoration:none}
+header.k .wordmark svg{width:16px;height:20px}
+header.k .backlink{color:var(--band-sub);text-decoration:none;font-size:14px;font-weight:500}
+header.k .backlink:hover{color:#fff}
+header.k .eyebrow{display:inline-block;margin-top:16px;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--orange);border-radius:6px;padding:3px 9px}
+header.k h1{margin:8px 0 0;font-weight:500;font-size:clamp(26px,5vw,34px);line-height:1.2;color:#fff}
+header.k p{margin:4px 0 14px;color:var(--band-sub);font-size:15px}
+header.k nav button{color:var(--band-sub);font-family:var(--f-body)}
+header.k nav button[aria-selected="true"]{background:var(--bg);color:var(--fg)}
+header.k nav button[aria-selected="true"] b{background:var(--orange);color:var(--navy)}
+header.k .seg button{background:#ffffff1f;color:var(--band-sub)}
+header.k .seg button.on{background:var(--orange);color:var(--navy)}
+
+/* buttons, chips, states */
+.btn{background:var(--accent);color:var(--accent-fg);font-family:var(--f-body)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.coral,.btn.again{background:var(--orange);color:var(--navy)}
+.time{background:var(--warn-bg);color:var(--warn-fg)}
+.tabs-mini button{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.tabs-mini button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs-mini button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}}
+:root[data-theme="dark"] .tabs-mini button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.timer{background:var(--navy);color:#fff;border:1px solid var(--line2)}
+.timer.done{background:var(--orange);color:var(--navy)}
+.timer.done button{color:var(--navy)}
+.chip{background:var(--chip2)}
+.chip.verb{background:var(--orange);color:var(--navy)}
+.chip.weil{background:var(--blue);color:#fff}
+.chip.main{background:var(--surface);border:1px dashed var(--line2);color:var(--muted)}
+.team.a{background:var(--blue);color:#fff}
+.team.b{background:var(--orange);color:var(--navy)}
+.team.b input,.team.b button{color:var(--navy)}
+.team.b button{background:#0A2E4D1f}
+.bks{background:var(--warn-bg);border-left-color:var(--orange)}
+.bks b:first-child{color:var(--warn-fg)}
+.frame{background:var(--surface)}
+.frame u{border-bottom-color:var(--muted)}
+.bank .word,.line .word{background:var(--chip2);color:var(--fg)}
+.line{border-color:var(--line2);background:var(--bg)}
+.line .word{background:var(--chip);color:var(--accent)}
+.tr input,.sel select{background:var(--surface);color:var(--fg);border-color:var(--line2)}
+.ans.ok,.fb.ok{color:var(--ok)}
+.ans.ok{background:var(--ok-bg)}
+.ans.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.bad{color:var(--bad)}
+.line.ok,.tr input.ok,.sel select.ok{border-color:var(--ok);background:var(--ok-bg)}
+.line.bad,.tr input.bad,.sel select.bad{border-color:var(--bad);background:var(--bad-bg)}
+.note{background:var(--chip)}
+.pill{background:var(--chip);color:var(--accent)}
+.counter{color:var(--accent)}
+.chain div{background:var(--chip)}
+.v{color:var(--hi)}
+.w{color:var(--accent)}
+.denn{color:var(--warn-fg)}
+footer{color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.opts button{background:var(--surface);color:var(--fg)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opts button.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.tabs-mini button.on span{color:inherit}
+
+.hint{color:var(--muted);font-size:14px}
+.pickbtn{font:600 15px var(--f-body);border:0;border-radius:99px;padding:8px 16px;background:var(--orange);color:var(--navy);cursor:pointer}
+.picker{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:min(340px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line2);border-radius:16px;box-shadow:0 12px 32px #0A2E4D33;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pk-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display)}
+.pk-x{border:0;background:var(--chip);color:var(--fg);width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer}
+.pk-name{font-family:var(--f-display);font-weight:600;font-size:30px;text-align:center;color:var(--accent);min-height:44px;overflow-wrap:anywhere}
+.pk-name.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.picker textarea{width:100%;font:15px/1.5 var(--f-body);border:2px solid var(--line2);border-radius:10px;padding:8px;background:var(--bg);color:var(--fg);margin:8px 0}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15px}
+.hwlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.hw{display:flex;align-items:center;gap:8px;font:500 15px var(--f-body);text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px;cursor:pointer;min-height:40px;overflow-wrap:anywhere}
+.hw span{display:inline-grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--chip2);font-weight:700}
+.hw.s1{border-color:var(--ok);background:var(--ok-bg)}.hw.s1 span{background:var(--ok);color:#fff}
+.hw.s2{border-color:var(--orange);background:var(--warn-bg)}.hw.s2 span{background:var(--orange);color:var(--navy)}
+.hw.s3{border-color:var(--bad);background:var(--bad-bg)}.hw.s3 span{background:var(--bad);color:#fff}
+.gap{display:inline-block;min-width:54px;border-bottom:3px solid var(--orange);color:var(--orange);text-align:center}
+.sol-all{margin:8px 0 0;padding-left:22px;font-size:16px}.sol-all li{margin:4px 0}
+.vt td,.vt th{width:50%}
+.vt small{color:var(--muted);font-size:14px}
+.vb{font:700 19px var(--f-body);border:2px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;padding:5px 12px;cursor:pointer;margin-bottom:4px}
+.vb.on{background:var(--accent);color:var(--accent-fg)}
+.cj{font-size:20px}.cj td{padding:6px 10px}.cj td:nth-child(odd){color:var(--muted);font-size:16px}
+.ad td:first-child{width:22%}
+.ad td{font-size:16px}
+.order{margin:0;padding-left:26px;columns:2;column-gap:20px;font-size:16px}
+.order li{cursor:pointer;padding:2px 0;break-inside:avoid}
+.order li.done{text-decoration:line-through;color:var(--muted)}
+.brtext{white-space:pre-wrap;font:14px/1.5 var(--f-body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:340px;overflow:auto;margin:0 0 10px}
+.cd{font-family:var(--f-display);font-weight:700;font-size:34px;color:var(--orange)}
+.mc-tag{background:var(--chip2)}
+.mc-tag.p{background:var(--accent);color:var(--accent-fg)}
+@media (max-width:640px){.order{columns:1}.pickbtn{font-size:14px;padding:7px 12px}}
+.picker[hidden]{display:none}
+.big{display:grid;place-items:center}
+.big>*{max-width:100%}
+.sel{padding:12px 0;border-bottom:1px solid var(--line);font-size:20px}
+.sel:last-child{border-bottom:0}
+.sel select{font:inherit;font-size:19px;padding:4px 8px;border-radius:8px}
+.sel .sol{display:none;color:var(--soft);font-size:16px}
+.sel.reveal .sol{display:block}
+.moveCard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;min-height:150px;justify-content:center;text-align:center}
+.mc-item{font-size:28px;font-weight:700;text-align:center}
+.mc-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.mc-tag{border-radius:10px;padding:8px 14px;font-size:24px;font-weight:700}
+.rv{display:inline-block;min-width:60px;border-radius:8px;padding:1px 8px;background:var(--chip2);color:transparent;cursor:pointer;user-select:none;position:relative;text-shadow:none}
+.rv::before{content:"?";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--accent);font-weight:700}
+.rv.on{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.rv.on::before{content:none}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.dir{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.dir .ic{font-size:32px}.dir b{font-family:var(--f-display);font-size:24px;color:var(--accent)}.dir span{font-size:14px;color:var(--muted)}.dir i{font-size:14px;color:var(--warn-fg)}
+.opts5{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px}
+.opts5 button{font:700 19px var(--f-body);border:2px solid var(--line2);background:var(--surface);color:var(--fg);border-radius:10px;padding:10px 6px;cursor:pointer}
+.opts5 button.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opts5 button.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.abx{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.abx summary{font-family:var(--f-display);font-weight:500;font-size:18px;color:var(--fg)}
+.abitems{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.abi{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:17px}
+.abi .q{min-width:120px;color:var(--muted);font-weight:600}
+.abi .rv{flex:1 1 260px}
+.tf .ans{display:none}.tf.show .ans{display:block}
+
+/* slim header + one-row scrolling tabs (phones) */
+header.k.slim .wrap{padding-block:12px 0}
+header.k.slim .top{align-items:center}
+header.k.slim .eyebrow{margin-top:0}
+header.k.slim h1{margin:6px 0 10px;font-size:clamp(22px,4vw,30px)}
+header.k.slim nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header.k.slim nav::-webkit-scrollbar{display:none}
+main{padding-top:18px!important}
+.deckhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.deckhead h2{margin:0;font-size:clamp(22px,3.4vw,30px)}
+.deckhead .time{margin:0}
+.lead{font-size:clamp(17px,2.2vw,20px)!important;margin-bottom:14px!important}
+.center{justify-content:center;text-align:center}
+/* the big card: readable even when a laptop screen is shown on a phone */
+.bigcard{background:var(--surface);border:2px solid var(--line2);border-radius:22px;min-height:min(46vh,380px);padding:28px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;position:relative;cursor:pointer;margin-bottom:12px;box-shadow:0 8px 24px #0A2E4D14}
+.bigcard.plain{cursor:default;min-height:0;padding:22px}
+.bc-tag{position:absolute;top:12px;left:14px;font:600 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bc-main{font:600 clamp(26px,4.6vw,56px)/1.25 var(--f-display);color:var(--fg);text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
+.bc-main b{color:var(--accent)}
+.bc-sub{font-size:clamp(17px,2.4vw,22px);color:var(--muted)}
+.bc-ans{font:600 clamp(24px,4vw,46px)/1.3 var(--f-display);color:var(--ok);background:var(--ok-bg);border-radius:14px;padding:12px 20px;max-width:100%}
+.bc-ans small{display:block;font:500 clamp(15px,2vw,20px)/1.45 var(--f-body);color:var(--fg);margin-top:6px}
+.bigcard.open{border-color:var(--ok)}
+.bigcard .gap{min-width:70px;border-bottom-width:4px}
+.deckbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.deckbar .nav-btn{font-size:24px;min-width:64px;min-height:52px;padding:6px 14px}
+.deckbar .reveal{font-size:20px;min-height:52px;min-width:150px}
+.deckbar .cnt{font:600 16px var(--f-display);color:var(--muted);min-width:64px;text-align:center}
+.btn.huge{font-size:22px;padding:16px 30px;min-height:60px}
+.tabs-mini{margin-bottom:10px}
+.tabs-mini button{font-size:16px;padding:8px 14px;min-height:42px}
+#dsCard{cursor:default}
+#dsCard .ds{color:var(--accent);font-size:.7em}
+#dsCard.trick .bc-main{color:var(--fg)}
+#dsCard.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}100%{transform:none;opacity:1}}
+.scorebar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.scorebar .team{padding:10px}
+.scorebar .sc{font-size:40px}
+.dktext{font-size:clamp(18px,2.4vw,22px);line-height:1.6;background:var(--bg);border-radius:12px;padding:14px 16px}
+@media (max-width:640px){.bigcard{min-height:44vh;padding:34px 14px 20px}.deckbar{flex-wrap:nowrap;gap:6px}.deckbar .nav-btn{min-width:48px;padding:6px 10px}.deckbar .reveal{min-width:0;font-size:17px;padding:10px 14px}.deckbar .cnt{min-width:44px;font-size:14px}.deckbar .mix{padding:6px 8px}}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.part{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font:600 clamp(18px,2.2vw,22px) var(--f-display);color:#0A2E4D}
+.part b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0A2E4D;color:#fff;font-size:16px}
+.part span{font:500 15px/1.4 var(--f-body)}
+.part.p1{background:#EAF4FB}.part.p2{background:#FFF3B8}.part.p3{background:#CFEAF7}.part.p4{background:#F9D3CC}
+.abq{font-size:.62em;font-weight:500;color:var(--muted);display:block}
+.bc-hint{display:block;font:500 clamp(16px,2.2vw,22px)/1.4 var(--f-body);color:var(--muted);margin-top:8px}
+.bc-ans small[style]{display:block}
+.teacher-only{display:none!important}
+header.k.slim .eyebrow.wh{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="k slim">
+  <div class="wrap">
+    <div class="top"><a class="wordmark" href="../"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M5.5 11V5.5a4.5 4.5 0 0 1 9 0V7" fill="none" stroke="#A9D3F0" stroke-width="2.3" stroke-linecap="round"/><rect x="1" y="10.5" width="18" height="13" rx="3" fill="#0B76C5"/><circle cx="7" cy="16.8" r="1.7" fill="#fff"/><circle cx="13" cy="16.8" r="1.7" fill="#fff"/><circle cx="7" cy="17" r=".75" fill="#0A2E4D"/><circle cx="13" cy="17" r=".75" fill="#0A2E4D"/></svg>Expert Tongue</a><a class="backlink" href="./">&larr; Moj kurs · Mein Kurs</a></div>
+    <span class="eyebrow wh">Wiederholung von Lektion 3</span>
+    <h1>Alltag oder offiziell?</h1>
+    <nav id="nav" role="tablist"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section data-tab="Start" data-time="8 Min.">
+  <div class="deckhead"><h2>Herzlich willkommen! 👋</h2><span class="time">⏱ 8 Min.</span></div>
+  <div class="bigcard plain teacher-only">
+    <div class="bc-main">🎡 Glücksrad</div>
+    <div class="bc-sub">Wer ist dran? Beantworte die Frage in einem ganzen Satz.</div>
+  </div>
+  <div class="card">
+    <h3>Heute machen wir …</h3>
+    <ol class="agenda">
+      <li>Hausaufgabe: Arbeitsbuch S. 27–28</li>
+      <li>ü sprechen 👄</li>
+      <li>Synonyme: Alltag oder offiziell?</li>
+      <li>Spiel: „Deborah sagt …“</li>
+      <li>Rollenspiel: Der Hausmeister</li>
+      <li>Spiel: Wo bin ich?</li>
+      <li>Diktat</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 -->
+<section data-tab="Hausaufgabe" data-time="17 Min." hidden>
+  <div class="deckhead"><h2>Hausaufgabe · AB S. 27–28</h2><span class="time">⏱ 17 Min.</span></div>
+  <div class="tabs-mini" id="hwSet"></div>
+  <div class="deck" id="hwDeck"></div>
+</section>
+
+<!-- 3 -->
+<section data-tab="ü sprechen" data-time="5 Min." hidden>
+  <div class="deckhead"><h2>ü sprechen 👄</h2><span class="time">⏱ 5 Min.</span></div>
+  <p class="lead">Alle: Mikrofon an! Sprecht laut nach: zuerst langsam, dann schnell.</p>
+  <div class="deck" id="uDeck"></div>
+  <div class="bks"><b>Na našem jeziku</b>Reci <b>i</b> – a usne napravi okruglo kao za <b>u</b>. To je <b>ü</b>! 😗<br><i>Tür, Müll, Küche, natürlich</i></div>
+</section>
+
+<!-- 4 -->
+<section data-tab="Synonyme" data-time="15 Min." hidden>
+  <div class="deckhead"><h2>Alltag oder offiziell? 🗣️ ↔ ✉️</h2><span class="time">⏱ 15 Min.</span></div>
+  <p class="lead">Wir sprechen anders als wir schreiben. Wer sagt das andere Wort zuerst? Mikrofon an!</p>
+  <div class="tabs-mini" id="synMode"><button class="on" data-m="a">🗣️ Alltag → ✉️ offiziell</button><button data-m="o">✉️ offiziell → 🗣️ Alltag</button><button data-m="s">Ganze Sätze</button></div>
+  <div class="deck" id="synDeck"></div>
+  <div class="scorebar">
+    <div class="team a"><input value="Team A" aria-label="Teamname A"><div class="sc" id="scA">0</div><button data-t="A" data-d="-1">−</button><button data-t="A" data-d="1">+</button></div>
+    <div class="team b"><input value="Team B" aria-label="Teamname B"><div class="sc" id="scB">0</div><button data-t="B" data-d="-1">−</button><button data-t="B" data-d="1">+</button></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section data-tab="Deborah sagt" data-time="7 Min." hidden>
+  <div class="deckhead"><h2>Spiel: „Deborah sagt …“ 🙋</h2><span class="time">⏱ 7 Min.</span></div>
+  <p class="lead">Kamera an! Mach es nur, wenn „<b>Deborah sagt</b>“ davor steht. Sonst: nicht bewegen!</p>
+  <div class="bigcard" id="dsCard"><div class="bc-main">Bereit? 😄</div></div>
+  <div class="row center"><button class="btn huge" id="dsNext">Nächstes Kommando</button></div>
+  <p class="hint center">Danach: Wo ist dein Stift jetzt? → <i>„Mein Stift liegt auf meinem Kopf!“</i></p>
+</section>
+
+<!-- 6 -->
+<section data-tab="Hausmeister" data-time="15 Min." hidden>
+  <div class="deckhead"><h2>Rollenspiel: Der Hausmeister 🧑‍🔧</h2><span class="time">⏱ 15 Min.</span></div>
+  <p class="lead">Zu zweit im Breakout-Raum. <b>A</b> ist Hausmeister/in, <b>B</b> wohnt im Haus. Dann tauschen!</p>
+  <div class="deck" id="hmDeck"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>A · Hausmeister/in</h3>
+      <div class="frame">Entschuldigung, hier <b>darf</b> man nicht …</div>
+      <div class="frame">Sie <b>müssen</b> … <b class="v">rausstellen / reinbringen</b>.</div>
+      <div class="frame">Bitte <b>stellen</b> Sie … <b class="v">in den</b> Keller.</div>
+    </div>
+    <div class="card">
+      <h3>B · Mieter/in</h3>
+      <div class="frame">Oh, das wusste ich nicht. Es tut mir leid!</div>
+      <div class="frame"><b>Wohin</b> soll ich … stellen?</div>
+      <div class="frame">Aber <b>wo</b> darf ich … ?</div>
+    </div>
+  </div>
+  <div class="card teacher-only">
+    <h3>Text für den Chat 📋</h3>
+    <pre id="hmText" class="brtext"></pre>
+    <div class="row"><button class="btn" id="hmCopy">Text kopieren</button><span id="hmMsg" class="fb ok"></span><div class="timer" data-sec="600"></div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section data-tab="Wo bin ich?" data-time="15 Min." hidden>
+  <div class="deckhead"><h2>Spiel: Wo bin ich? 🧭</h2><span class="time">⏱ 15 Min.</span></div>
+  <p class="lead">Hör gut zu: rein, raus, rauf, runter, rüber … Wo bin ich? Schreib <b>ein Wort</b> in den Chat!</p>
+  <div class="deck" id="wbDeck"></div>
+  <div class="note">🎯 <b>Jetzt du!</b> Denk an einen Ort. Beschreib deinen Weg mit <b>rein, raus, rauf, runter, rüber</b>. Die anderen raten: <i>„Bist du im Supermarkt?“</i></div>
+</section>
+
+<!-- 8 -->
+<section data-tab="Diktat" data-time="8 Min." hidden>
+  <div class="deckhead"><h2>Diktat ✍️</h2><span class="time">⏱ 8 Min.</span></div>
+  <p class="lead">Papier und Stift! Deborah liest dreimal: normal – langsam – normal. Dann Foto in den Chat.</p>
+  <div class="tabs-mini" id="dkSet"><button class="on" data-k="0">Diktat 1</button><button data-k="1">Diktat 2</button><button data-k="2">Diktat 3</button></div>
+  <div class="card">
+    <h3 id="dkTitle"></h3>
+    <div class="row"><button class="btn" id="dkShow">Text zeigen</button><span class="hint">Erst nach dem Schreiben!</span></div>
+    <p id="dkText" class="dktext" hidden></p>
+    <p id="dkFocus" class="hint" hidden></p>
+  </div>
+  <div class="card">
+    <h3>Hausaufgabe 📝</h3>
+    <p>☐ Arbeitsbuch <b>S. 31</b>: Übung 27 und 28</p>
+    <p>☐ Schreib eine kurze <b>Nachricht an deine Nachbarn</b> (4–5 Sätze): Anrede · Warum? · Bitte · Schlüssel + Dank</p>
+    <p style="margin-bottom:0;font-size:22px;font-weight:700;color:var(--teal)">Danke! Bis zum nächsten Mal! 👋</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">Expert Tongue · Deutsch A2 · Lektion 3 · <a href="./">Moj kurs · Mein Kurs</a> · <a href="../">Deutsch za govornike BKS</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gap='<span class="gap">…</span>';
+const G=s=>s.replace(/___/g,gap);
+
+/* tabs */
+const secs=$$('section[data-tab]'), nav=$('#nav');let cur=0;
+secs.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>'+s.dataset.tab;
+  b.onclick=()=>show(i);nav.appendChild(b);
+  if(i<secs.length-1){const n=document.createElement('div');n.className='next';n.innerHTML='<button class="btn">Weiter: '+secs[i+1].dataset.tab+' →</button>';n.firstChild.onclick=()=>show(i+1);s.appendChild(n)}});
+function show(i){cur=i;secs.forEach((s,j)=>s.hidden=j!==i);[...nav.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);if(j===i)b.scrollIntoView({block:'nearest',inline:'center'})});window.scrollTo(0,0)}
+show(0);
+
+/* timers */
+$$('.timer').forEach(el=>{
+  const total=+el.dataset.sec;let left=total,id=null;
+  el.innerHTML='<span></span><button>Start</button><button>↺</button>';
+  const [disp,go,rs]=el.children;
+  const draw=()=>{disp.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+  const stop=()=>{clearInterval(id);id=null;go.textContent='Start'};
+  go.onclick=()=>{if(id){stop();return}if(left<=0)left=total;el.classList.remove('done');go.textContent='Pause';
+    id=setInterval(()=>{left--;draw();if(left<=0){stop();el.classList.add('done')}},1000)};
+  rs.onclick=()=>{stop();left=total;el.classList.remove('done');draw()};
+  draw();
+});
+
+/* deck: one big card at a time */
+const decks=[];
+function deck(el,items,o={}){
+  const d={el,items,i:0,open:false};
+  el.innerHTML=`<div class="bigcard" tabindex="0" role="button" aria-label="Lösung zeigen"><span class="bc-tag"></span><div class="bc-main"></div><div class="bc-ans" hidden></div></div>
+   <div class="deckbar"><button class="btn ghost nav-btn" data-a="prev" aria-label="Zurück">←</button><span class="cnt"></span>
+   <button class="btn reveal">${o.reveal||'Lösung'}</button><button class="btn ghost nav-btn" data-a="next" aria-label="Weiter">→</button>
+   ${o.shuffle?'<button class="btn ghost small mix" title="Mischen">🔀</button>':''}</div>`;
+  const card=el.querySelector('.bigcard'),main=el.querySelector('.bc-main'),ans=el.querySelector('.bc-ans'),tag=el.querySelector('.bc-tag'),cnt=el.querySelector('.cnt'),rv=el.querySelector('.reveal');
+  d.render=()=>{const it=d.items[d.i];main.innerHTML=it.q;ans.innerHTML=it.a||'';ans.hidden=!d.open||!it.a;tag.textContent=it.tag||'';tag.hidden=!it.tag;
+    cnt.textContent=(d.i+1)+' / '+d.items.length;rv.hidden=!it.a;rv.textContent=d.open?'Verstecken':(o.reveal||'Lösung');card.classList.toggle('open',d.open)};
+  d.go=n=>{d.i=(d.i+n+d.items.length)%d.items.length;d.open=false;d.render()};
+  d.flip=()=>{if(!d.items[d.i].a)return;d.open=!d.open;d.render()};
+  d.set=items=>{d.items=items;d.i=0;d.open=false;d.render()};
+  el.querySelector('[data-a=prev]').onclick=()=>d.go(-1);el.querySelector('[data-a=next]').onclick=()=>d.go(1);
+  rv.onclick=d.flip;card.onclick=d.flip;card.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.flip()}};
+  const mx=el.querySelector('.mix');if(mx)mx.onclick=()=>d.set(shuffle(d.items));
+  d.render();decks.push(d);return d;
+}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const d=decks.find(x=>!x.el.closest('section').hidden);
+  if(e.key==='ArrowRight'){if(d)d.go(1)}else if(e.key==='ArrowLeft'){if(d)d.go(-1)}
+  else if(e.key===' '){e.preventDefault();if(d)d.flip();else if(!secs[cur].hidden&&secs[cur].querySelector('#dsNext'))$('#dsNext').click()}});
+
+/* homework AB 27–28 */
+const HW={
+ "Ü14":[
+  {tag:"AB 27 · 14b",q:"Wohin hast du meine Stifte gelegt?<br>– "+gap,a:"Dorthin. <small>(gelegt = Bewegung → Wohin?)</small>"},
+  {tag:"AB 27 · 14c",q:"Wo sind die Toiletten?<br>– Guck mal: "+gap+" ist ein Schild.",a:"Da <small>(Position → Wo?)</small>"},
+  {tag:"AB 27 · 14d",q:"Soll ich die Kleider in den Schrank hängen?<br>– Nein, leg sie "+gap+".",a:"hierhin"},
+  {tag:"AB 27 · 14e",q:"Ich habe eine Pflanze gekauft.<br>– Toll. Wir stellen sie "+gap+", ja?",a:"dorthin"},
+  {tag:"AB 27 · 14f",q:"Wo ist nur mein Autoschlüssel?<br>– Sieh mal, "+gap+" liegt er doch.",a:"hier"}],
+ "Ü15":[
+  {tag:"AB 27 · 15b",q:"Sie liegt "+gap+" drüben.<br>– Auf d"+gap+" Sofatisch.",a:"da · dem"},
+  {tag:"AB 27 · 15c",q:"Häng sie "+gap+".<br>– Über d"+gap+" Stuhl?<br>– Genau. "+gap+" hängt sie doch gut.",a:"dahin · den · Da"},
+  {tag:"AB 27 · 15d",q:"Wohin kommt der Plastikmüll?<br>– "+gap+" – in d"+gap+" gelbe Tonne.",a:"Dahin · die"}],
+ "Ü16":[
+  {tag:"AB 27 · 16b",q:"🚪⬅️ Marita · ins Haus",a:"Marita geht ins Haus. Sie geht <b>rein</b>."},
+  {tag:"AB 27 · 16c",q:"⬆️ Marita · in den dritten Stock",a:"Marita geht in den dritten Stock. Sie geht <b>rauf</b>."},
+  {tag:"AB 27 · 16d",q:"⬇️ Marita · in den Hof",a:"Marita geht in den Hof. Sie geht <b>runter</b>."},
+  {tag:"AB 27 · 16e",q:"↔️ Marita · über die Straße",a:"Marita geht über die Straße. Sie geht <b>rüber</b>."}],
+ "Ü17":[
+  {tag:"AB 28 · 17 · Bild 1",q:"➡️📦 in den Supermarkt",a:"rein <small>(1 – a)</small>"},
+  {tag:"AB 28 · 17 · Bild 2",q:"📦➡️ aus dem Geschäft",a:"raus <small>(2 – d)</small>"},
+  {tag:"AB 28 · 17 · Bild 3",q:"⬇️ von der Brücke",a:"runter <small>(3 – e)</small>"},
+  {tag:"AB 28 · 17 · Bild 4",q:"⬆️ in den 10. Stock",a:"rauf <small>(4 – c)</small>"},
+  {tag:"AB 28 · 17 · Bild 5",q:"↔️ über die Straße",a:"rüber <small>(5 – b)</small>"}],
+ "Ü18":[
+  {tag:"AB 28 · 18b",q:"🚪 KEIN EINGANG<br>Hier "+gap+" man "+gap+".",a:"Hier <b>darf</b> man <b>nicht reingehen</b>."},
+  {tag:"AB 28 · 18c",q:"🚧🚲 Hier "+gap+" Sie leider "+gap+".",a:"Hier <b>dürfen</b> Sie leider <b>nicht rüberfahren</b>."},
+  {tag:"AB 28 · 18d",q:"🗑️ Am Donnerstag "+gap+" du den Müll "+gap+".",a:"Am Donnerstag <b>musst</b> du den Müll <b>rausstellen</b>."},
+  {tag:"AB 28 · 18e",q:"🌧️ Es regnet! Schnell! Wir "+gap+" alles "+gap+".",a:"Wir <b>müssen</b> alles <b>reinbringen</b>."},
+  {tag:"AB 28 · 18f",q:"🎄 Nein, du "+gap+" noch nicht "+gap+".",a:"Nein, du <b>darfst</b> noch nicht <b>reinkommen</b>."}]
+};
+const hwDeck=deck($('#hwDeck'),HW["Ü14"]);
+$('#hwSet').innerHTML=Object.keys(HW).map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${k}</button>`).join('');
+$$('#hwSet button').forEach(b=>b.onclick=()=>{$$('#hwSet button').forEach(x=>x.classList.toggle('on',x===b));hwDeck.set(HW[b.dataset.k])});
+
+/* ü */
+deck($('#uDeck'),[
+ {q:"die Tür → vor die Tür →<br><b>Stell die Schuhe vor die Tür!</b>"},
+ {q:"der Müll → viel Müll →<br><b>Das ist aber viel Müll!</b>"},
+ {q:"die Küche → in der Küche →<br><b>Die Bücher liegen in der Küche.</b>"},
+ {q:"fünf Stühle →<br><b>Fünf Stühle stehen im Flur.</b>"},
+ {q:"natürlich →<br><b>Natürlich müssen wir üben!</b>"},
+ {q:"rüber →<br><b>Bring den Schlüssel rüber!</b>"},
+ {q:"🔁 Schnell!<br><b>Müde Müller müssen früh in die Küche.</b>"}
+]);
+
+/* synonyms */
+const SYN=[
+ ["aufmachen","öffnen","Mach bitte das Fenster auf!","Bitte öffnen Sie das Fenster."],
+ ["zumachen","schließen","Mach die Tür zu!","Bitte schließen Sie die Haustür."],
+ ["anmachen","einschalten","Mach das Licht an!","Bitte schalten Sie das Licht ein."],
+ ["ausmachen","ausschalten","Mach den Fernseher aus!","Bitte schalten Sie den Fernseher aus."],
+ ["kriegen","bekommen","Ich krieg' morgen ein Paket.","Sie bekommen morgen ein Paket."],
+ ["gucken","sehen / schauen","Guck mal!","Sehen Sie bitte hier."],
+ ["kaputt","defekt","Der Aufzug ist kaputt.","Der Aufzug ist leider defekt."],
+ ["der Krach","der Lärm","Was für ein Krach!","Bitte vermeiden Sie Lärm."],
+ ["sauber machen","putzen / reinigen","Ich mach' die Küche sauber.","Bitte reinigen Sie das Treppenhaus."],
+ ["Bescheid sagen","informieren","Sag mir Bescheid!","Bitte informieren Sie den Hausmeister."],
+ ["rausbringen","hinausbringen","Bring den Müll raus!","Bitte bringen Sie den Müll hinaus."],
+ ["super / toll / klasse","sehr gut","Super, danke!","Das ist sehr gut, vielen Dank."]
+];
+const synItems={
+ a:SYN.map(s=>({tag:"🗣️ Alltag → ✉️ offiziell",q:s[0],a:`<b>${s[1]}</b><br><small>🗣️ ${s[2]}<br>✉️ ${s[3]}</small>`})),
+ o:SYN.map(s=>({tag:"✉️ offiziell → 🗣️ Alltag",q:s[1],a:`<b>${s[0]}</b><br><small>✉️ ${s[3]}<br>🗣️ ${s[2]}</small>`})),
+ s:SYN.map(s=>({tag:"Sag es im Alltag! 🗣️",q:s[3],a:s[2]}))
+};
+const synDeck=deck($('#synDeck'),shuffle(synItems.a),{shuffle:true});
+$$('#synMode button').forEach(b=>b.onclick=()=>{$$('#synMode button').forEach(x=>x.classList.toggle('on',x===b));synDeck.set(shuffle(synItems[b.dataset.m]))});
+const sc={A:0,B:0};
+$$('.scorebar .team button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;sc[t]=Math.max(0,sc[t]+(+b.dataset.d));$('#sc'+t).textContent=sc[t]});
+
+/* Deborah sagt */
+const CMD=["Steh auf!","Setz dich!","Leg die Hand auf den Kopf!","Leg den Stift auf den Tisch!","Halt den Stift über den Kopf!","Steck den Stift hinter das Ohr!","Leg die Hände auf die Schultern!","Stell die Tasse neben das Handy!","Leg ein Buch auf den Kopf!","Halt die Hand vor die Kamera!","Leg den Schlüssel unter das Buch!","Zeig mir ein Bild an der Wand!","Steck die Hände in die Taschen!","Leg den Kopf auf den Tisch!","Mach die Augen zu!","Mach die Augen auf!","Winke in die Kamera! 👋"];
+let dsPool=[];
+$('#dsNext').onclick=()=>{if(!dsPool.length)dsPool=shuffle(CMD);const c=dsPool.pop();const says=Math.random()<.7;
+  const el=$('#dsCard');el.classList.toggle('trick',!says);el.innerHTML=`<div class="bc-main">${says?'<span class="ds">Deborah sagt:</span><br>':''}${c}</div>`;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+
+/* Hausmeister */
+const HM=[
+ ["🚲 Das Fahrrad steht im Treppenhaus.","Fahrräder → in den Keller"],
+ ["♻️ Im Biomüll liegt Plastik.","Plastik → in die gelbe Tonne"],
+ ["🎵 Die Musik ist um 23 Uhr sehr laut.","Ab 22 Uhr: Ruhe!"],
+ ["👟 Viele Schuhe stehen vor der Wohnungstür.","Schuhe → in die Wohnung"],
+ ["👶 Der Kinderwagen steht vor dem Aufzug.","Kinderwagen → unter die Treppe"],
+ ["🚗 Das Auto steht in der Hofeinfahrt.","Auto → auf den Parkplatz / in die Garage"],
+ ["🗑️ Die Mülltonnen stehen noch auf der Straße.","Mülltonnen → wieder reinbringen"],
+ ["🚪 Die Haustür ist die ganze Nacht offen.","Haustür → abends zumachen / abschließen"]
+];
+deck($('#hmDeck'),HM.map((h,i)=>({tag:"Situation "+(i+1),q:h[0],a:h[1]})),{reveal:'Tipp'});
+$('#hmText').textContent=`ROLLENSPIEL: DER HAUSMEISTER 🧑‍🔧
+A = Hausmeister/in · B = Mieter/in · Dann tauschen!
+
+Situationen:
+${HM.map((h,i)=>(i+1)+'. '+h[0].replace(/^\S+\s/,'')).join('\n')}
+
+A: Entschuldigung, hier darf man nicht … / Sie müssen … rausstellen / reinbringen. / Bitte stellen Sie … in den Keller.
+B: Oh, das wusste ich nicht. Es tut mir leid! / Wohin soll ich … stellen? / Aber wo darf ich …?
+
+Zeit: 10 Minuten. Dann spielt ihr ein Gespräch im Kurs vor!`;
+$('#hmCopy').onclick=()=>{const t=$('#hmText').textContent;const ok=()=>{$('#hmMsg').textContent='✔ Kopiert'};
+  const fb=()=>{const r=document.createRange();r.selectNodeContents($('#hmText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#hmMsg').textContent='Markiert – mit Strg/Cmd + C kopieren'};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+
+/* Wo bin ich? */
+deck($('#wbDeck'),[
+ {q:"Ich gehe <b>raus</b>, <b>über</b> die Straße <b>rüber</b> und dann <b>rein</b>. Ich nehme einen Korb und kaufe Brot und Milch.",a:"im Supermarkt 🛒"},
+ {q:"Ich fahre mit dem Aufzug <b>rauf</b> in den 10. Stock. Ich gehe <b>raus</b> und sehe die ganze Stadt.",a:"auf dem Balkon / auf dem Dach 🏙️"},
+ {q:"Ich gehe <b>runter</b> in den Keller. Da stehen Waschmaschinen. Ich lege meine Wäsche <b>rein</b>.",a:"in der Waschküche 🧺"},
+ {q:"Ich gehe <b>rüber</b> auf die andere Seite. Da sind Bäume, Kinder spielen und Hunde laufen.",a:"im Park 🌳"},
+ {q:"Ich bringe den Müll <b>raus</b>. Ich mache die gelbe Tonne auf und werfe den Joghurtbecher <b>rein</b>.",a:"im Hof, bei den Mülltonnen ♻️"},
+ {q:"Ich gehe <b>rein</b>, nehme eine Nummer und warte. Dann ruft man meinen Namen.",a:"in der Arztpraxis / im Bürgeramt 🏥"},
+ {q:"Ich gehe <b>rein</b> und setze mich. Der Kellner bringt die Karte.",a:"im Restaurant 🍽️"},
+ {q:"Ich gehe die Treppe <b>rauf</b>, klopfe an die Tür und sage: „Hallo, ich bin neu hier!“",a:"bei den Nachbarn 🏠"}
+],{shuffle:true});
+
+/* Diktat */
+const DK=[
+ ["Diktat 1 · Meine neue Wohnung","Ich wohne seit zwei Wochen in einer neuen Wohnung. Sie hat drei Zimmer, eine Küche und ein Bad. Im Wohnzimmer steht ein großes Sofa. Vor dem Sofa liegt ein Teppich. An der Wand hängt ein Bild von meiner Familie. Mein Fahrrad steht im Keller. Ich finde die Wohnung schön, weil sie hell und ruhig ist.","Großschreibung · im / vor dem / an der · weil + Verb am Ende"],
+ ["Diktat 2 · Chaos nach dem Umzug","Gestern sind wir umgezogen. Jetzt ist alles noch durcheinander. Die Bücher liegen auf dem Boden, weil das Regal noch nicht da ist. Ich stelle die Teller in den Schrank und lege die Handtücher ins Bad. Mein Mann hängt die Lampe an die Decke. Unsere Tochter hat ihre Schuhe unter das Bett gestellt. Am Abend sind wir sehr müde, aber glücklich.","Wo? / Wohin? · liegen – legen · Perfekt · ü und ä"],
+ ["Diktat 3 · Mitteilung an alle Hausbewohner","Liebe Hausbewohner, leider gibt es im Haus ein Problem: Im Treppenhaus stehen immer wieder Fahrräder und Kinderwagen. Bitte stellen Sie die Fahrräder in den Keller und die Kinderwagen unter die Treppe. Am Donnerstag kommt die Müllabfuhr. Bringen Sie den Müll bitte am Mittwochabend raus und trennen Sie ihn sorgfältig. Vielen Dank für Ihre Mithilfe! Mit freundlichen Grüßen, Ihr Hausmeister","Komposita zusammen · Sie groß · raus am Ende"]
+];
+let dk=0;
+function drawDk(){$('#dkTitle').textContent=DK[dk][0];$('#dkText').textContent=DK[dk][1];$('#dkFocus').textContent='Achte auf: '+DK[dk][2];$('#dkText').hidden=true;$('#dkFocus').hidden=true;$('#dkShow').textContent='Text zeigen'}
+$$('#dkSet button').forEach(b=>b.onclick=()=>{dk=+b.dataset.k;$$('#dkSet button').forEach(x=>x.classList.toggle('on',x===b));drawDk()});
+$('#dkShow').onclick=()=>{const h=!$('#dkText').hidden;$('#dkText').hidden=h;$('#dkFocus').hidden=h;$('#dkShow').textContent=h?'Text zeigen':'Text verstecken'};
+drawDk();
+}
+
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('../../sw.js').catch(()=>{})}</script>
+</body>
+</html>
